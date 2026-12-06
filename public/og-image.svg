@@ -1,19 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#f5f5f7" />
-      <stop offset="100%" style="stop-color:#e8f0fe" />
-    </linearGradient>
-    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#0071e3" />
-      <stop offset="100%" style="stop-color:#aa3bff" />
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect x="100" y="150" width="1000" height="330" rx="24" fill="white" opacity="0.9" stroke="#d2d2d7" stroke-width="1"/>
-  <text x="600" y="280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="56" font-weight="700" fill="url(#textGrad)" text-anchor="middle">Yoeiritsu</text>
-  <text x="600" y="350" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="24" fill="#86868b" text-anchor="middle">IT Director / IT Manager</text>
-  <text x="600" y="390" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="18" fill="#86868b" text-anchor="middle">8年甲方IT管理经验 · AI业务化落地 · 网络架构重构 · 资产智能化管理</text>
-  <rect x="450" y="430" width="300" height="3" fill="url(#textGrad)" rx="1.5"/>
-  <text x="600" y="520" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="16" fill="#86868b" text-anchor="middle">github.com/yoeiritsu · yoeiritsu@gmail.com · 上海</text>
+  <rect width="1200" height="630" fill="#F5F2EB"/>
+  <line x1="72" y1="88" x2="1128" y2="88" stroke="#121212" stroke-width="1.5"/>
+  <line x1="72" y1="542" x2="1128" y2="542" stroke="#121212" stroke-width="1.5"/>
+  <rect x="72" y="88" width="12" height="12" fill="#C83E2B"/>
+  <text x="98" y="72" font-family="'JetBrains Mono', monospace" font-size="14" letter-spacing="3" fill="#6E6A63">COMMUNICATION DOSSIER / ARCHITECTURE MONOGRAPH 2026</text>
+  <text x="72" y="255" font-family="'Instrument Serif', Georgia, serif" font-size="112" font-weight="400" fill="#121212">Yoeiritsu</text>
+  <text x="72" y="328" font-family="'Inter', 'PingFang SC', sans-serif" font-size="34" font-weight="600" fill="#C83E2B">AI 平台架构师 / IT &amp; AI 架构负责人</text>
+  <line x1="72" y1="370" x2="1128" y2="370" stroke="#D8D3C8" stroke-width="1"/>
+  <text x="72" y="425" font-family="'Inter', 'PingFang SC', sans-serif" font-size="22" fill="#4D4B46">01 开源项目：DeepSeek Harness 生态插件 · Pi-Harness · Hermes Wiki · 浏览器远程控制</text>
+  <text x="72" y="468" font-family="'Inter', 'PingFang SC', sans-serif" font-size="22" fill="#4D4B46">02 企业项目：Go AI 网关 · AI 驱动业务 / 业务驱动 AI 双架构 · 专利平台 · GPU 算力底座</text>
+  <text x="72" y="580" font-family="'JetBrains Mono', monospace" font-size="16" fill="#6E6A63">github.com/eiritsu  ·  yoeiritsu@gmail.com</text>
 </svg>

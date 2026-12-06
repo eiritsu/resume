@@ -1,26 +1,26 @@
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { useState, useEffect, useCallback } from 'react'
-import { cn } from '../lib/utils'
+import { Menu, X, Sun, Moon, Printer, ArrowUpRight } from 'lucide-react'
+import { useTheme } from '../context/ThemeContext'
+import { profileMeta } from '../data/resumeData'
 
 const navItems = [
-  { id: 'about', label: '关于' },
-  { id: 'skills', label: '技能矩阵' },
-  { id: 'projects', label: '精选项目' },
-  { id: 'education', label: '背景' },
+  { id: 'perspective', num: '01', label: '架构主张' },
+  { id: 'opensource', num: '02', label: '开源项目' },
+  { id: 'enterprise', num: '03', label: '企业项目' },
+  { id: 'experience', num: '04', label: '工作履历' },
+  { id: 'capabilities', num: '05', label: '能力矩阵' },
 ]
 
 export function Navigation() {
+  const { theme, toggleTheme } = useTheme()
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('about')
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeId, setActiveId] = useState('perspective')
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setIsScrolled(window.scrollY > 24)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
@@ -28,145 +28,145 @@ export function Navigation() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveSection(entry.target.id)
+            setActiveId(entry.target.id)
           }
         })
       },
-      { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
     )
-
     navItems.forEach((item) => {
-      const element = document.getElementById(item.id)
-      if (element) observer.observe(element)
+      const el = document.getElementById(item.id)
+      if (el) observer.observe(el)
     })
-
     return () => observer.disconnect()
   }, [])
 
-  const scrollToSection = useCallback((id: string) => {
-    const element = document.getElementById(id)
-    if (element) {
-      const navHeight = 72
-      const elementPosition = element.getBoundingClientRect().top + window.scrollY
-      window.scrollTo({
-        top: elementPosition - navHeight,
-        behavior: 'smooth',
-      })
+  const scrollTo = useCallback((id: string) => {
+    const el = document.getElementById(id)
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 68
+      window.scrollTo({ top, behavior: 'smooth' })
     }
-    setIsMobileMenuOpen(false)
+    setMobileOpen(false)
   }, [])
 
   return (
-    <motion.header
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b ${
         isScrolled
-          ? 'bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800/60 py-3'
-          : 'bg-transparent py-5'
-      )}
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          ? 'bg-[var(--bg-page)]/95 backdrop-blur-md border-[var(--border-rule)] py-3'
+          : 'bg-[var(--bg-page)]/80 backdrop-blur-sm border-transparent py-4'
+      }`}
     >
-      <nav className="mx-auto max-w-6xl px-6 sm:px-8" aria-label="主导航">
-        <div className="flex items-center justify-between">
-          {/* Logo / Monogram */}
-          <div className="flex items-center gap-3">
-            <motion.a
-              href="#about"
-              className="group flex items-center gap-2.5 font-mono text-sm tracking-widest text-neutral-200 hover:text-white transition-colors"
-              onClick={(e) => {
-                e.preventDefault()
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-              }}
-            >
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-semibold uppercase tracking-wider">Yoeiritsu</span>
-              <span className="text-neutral-500 font-normal hidden sm:inline text-xs">/ ARCHITECT</span>
-            </motion.a>
-          </div>
+      <nav className="editorial-container flex items-center justify-between gap-4" aria-label="主导航">
+        {/* Masthead Brand */}
+        <a
+          href="#top"
+          onClick={(e) => {
+            e.preventDefault()
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
+          className="flex items-center gap-2.5 group"
+        >
+          <span className="inline-block w-2.5 h-2.5 bg-[var(--accent-signal)] shrink-0" />
+          <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[var(--text-primary)]">
+            {profileMeta.monogram}
+          </span>
+          <span className="hidden sm:inline font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)]">
+            // DOSSIER 2026
+          </span>
+        </a>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden md:flex items-center gap-1 bg-neutral-900/60 p-1 rounded-full border border-neutral-800/80 backdrop-blur-sm">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={cn(
-                    'relative px-4 py-1.5 text-xs font-mono tracking-wider transition-colors rounded-full',
-                    isActive ? 'text-white' : 'text-neutral-400 hover:text-neutral-200'
-                  )}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavTab"
-                      className="absolute inset-0 bg-neutral-800 rounded-full"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </button>
-              )
-            })}
-          </div>
+        {/* Center Editorial Index */}
+        <div className="hidden lg:flex items-center gap-6">
+          {navItems.map((item) => {
+            const active = activeId === item.id
+            return (
+              <button
+                key={item.id}
+                onClick={() => scrollTo(item.id)}
+                className={`group flex items-baseline gap-1.5 text-xs transition-colors pb-0.5 border-b ${
+                  active
+                    ? 'border-[var(--accent-signal)] text-[var(--text-primary)] font-semibold'
+                    : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <span className="font-mono text-[10px] text-[var(--accent-signal)]">{item.num}</span>
+                <span className="tracking-wide">{item.label}</span>
+              </button>
+            )
+          })}
+        </div>
 
-          {/* Contact / Right Action */}
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href="mailto:yoeiritsu@gmail.com"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-300 hover:text-white bg-neutral-900 border border-neutral-800 hover:border-neutral-700 px-3.5 py-1.5 rounded-full transition-all duration-200"
-            >
-              <span>联系我</span>
-              <ArrowUpRight className="w-3 h-3 text-neutral-400" />
-            </a>
-          </div>
-
-          {/* Mobile menu button */}
+        {/* Right Utility Actions */}
+        <div className="hidden md:flex items-center gap-2">
           <button
-            className="md:hidden p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            onClick={toggleTheme}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[var(--border-rule)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
+            aria-label="切换纸感/暗墨主题"
           >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {theme === 'light' ? <Moon className="w-3 h-3" /> : <Sun className="w-3 h-3" />}
+            <span>{theme === 'light' ? 'INK' : 'PAPER'}</span>
+          </button>
+
+          <button
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[var(--border-rule)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
+            aria-label="打印或导出 PDF"
+          >
+            <Printer className="w-3 h-3" />
+            <span>PRINT</span>
+          </button>
+
+          <a
+            href={`mailto:${profileMeta.email}`}
+            className="inline-flex items-center gap-1 px-3 py-1.5 bg-[var(--text-primary)] text-[var(--bg-page)] hover:bg-[var(--accent-signal)] hover:text-white font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
+          >
+            <span>CONTACT</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </a>
+        </div>
+
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            className="p-2 border border-[var(--border-rule)] text-[var(--text-primary)]"
+            aria-label="切换主题"
+          >
+            {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+          </button>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="p-2 border border-[var(--border-rule)] text-[var(--text-primary)]"
+            aria-label="菜单"
+          >
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </nav>
 
       {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            className="md:hidden px-6 pt-3 pb-5 bg-neutral-950/95 border-b border-neutral-800/80 backdrop-blur-xl"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-[var(--border-rule)] bg-[var(--bg-page)] px-5 py-4 space-y-2">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollTo(item.id)}
+              className="w-full flex items-center justify-between py-2 border-b border-[var(--border-rule)] text-left text-sm"
+            >
+              <span className="text-[var(--text-primary)] font-medium">{item.label}</span>
+              <span className="font-mono text-xs text-[var(--accent-signal)]">{item.num}</span>
+            </button>
+          ))}
+          <a
+            href={`mailto:${profileMeta.email}`}
+            className="block pt-2 font-mono text-xs text-[var(--text-secondary)]"
           >
-            <div className="flex flex-col gap-2">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={cn(
-                    'text-left px-3 py-2 text-sm font-mono rounded-lg transition-colors',
-                    activeSection === item.id ? 'bg-neutral-900 text-white font-medium' : 'text-neutral-400 hover:text-neutral-200'
-                  )}
-                >
-                  {item.label}
-                </button>
-              ))}
-              <a
-                href="mailto:yoeiritsu@gmail.com"
-                className="mt-2 text-center text-xs font-mono py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-200"
-              >
-                yoeiritsu@gmail.com
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+            {profileMeta.email}
+          </a>
+        </div>
+      )}
+    </header>
   )
 }

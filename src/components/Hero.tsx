@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, GitBranch, Mail } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, GitBranch } from 'lucide-react'
 import { profileMeta } from '../data/resumeData'
 
 export function Hero() {
@@ -11,21 +11,8 @@ export function Hero() {
   }
 
   return (
-    <section id="top" className="relative pt-24 pb-16 sm:pt-32 sm:pb-20 swiss-grid-bg border-b border-[var(--border-rule)]">
+    <section id="top" className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 swiss-grid-bg border-b border-[var(--border-rule)]">
       <div className="editorial-container">
-        {/* Top Metadata Registration Rule */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-10 border-b border-[var(--border-strong)]">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[var(--text-primary)]">
-              <span className="w-2 h-2 bg-[var(--accent-signal)]" />
-              {profileMeta.edition}
-            </span>
-          </div>
-          <span className="mono-meta">
-            01 OPEN SOURCE ECOSYSTEM · 02 ENTERPRISE ARCHITECTURE
-          </span>
-        </div>
-
         {/* Main 12-Column Swiss Exhibition Spread */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left 8 Columns: Display Typography & Thesis */}
@@ -75,14 +62,6 @@ export function Hero() {
                 <GitBranch className="w-3.5 h-3.5" />
                 <span>{profileMeta.githubHandle}</span>
                 <ArrowUpRight className="w-3 h-3" />
-              </a>
-
-              <a
-                href={`mailto:${profileMeta.email}`}
-                className="inline-flex items-center gap-2 px-3 py-3 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--accent-signal)] transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                <span>{profileMeta.email}</span>
               </a>
             </div>
           </div>

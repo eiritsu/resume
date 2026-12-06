@@ -45,7 +45,6 @@ export const profileMeta = {
   email: 'yoeiritsu@gmail.com',
   github: 'https://github.com/eiritsu',
   githubHandle: 'github.com/eiritsu',
-  edition: 'EDITION 2026.12 · ARCHITECTURE MONOGRAPH',
   stats: [
     { code: 'GATEWAY LATENCY', value: '< 20 ms', label: '自研 Go AI 网关单节点转发' },
     { code: 'LOCAL COMPUTE', value: '8 × 5090', label: '192 GB 显存异构算力池' },

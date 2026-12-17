@@ -87,16 +87,23 @@ export function OpenSourceProjects() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <a
-                    href={proj.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--text-primary)] hover:text-[var(--accent-signal)] border-b border-[var(--border-strong)] hover:border-[var(--accent-signal)] pb-0.5 transition-colors"
-                  >
-                    <GitBranch className="w-3.5 h-3.5" />
-                    <span>GitHub Repository</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                  {proj.repoUrl ? (
+                    <a
+                      href={proj.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--text-primary)] hover:text-[var(--accent-signal)] border-b border-[var(--border-strong)] hover:border-[var(--accent-signal)] pb-0.5 transition-colors"
+                    >
+                      <GitBranch className="w-3.5 h-3.5" />
+                      <span>GitHub Repository</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  ) : proj.badgeLabel ? (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--text-secondary)] border-b border-[var(--border-rule)] pb-0.5">
+                      <GitBranch className="w-3.5 h-3.5 text-[var(--accent-signal)]" />
+                      <span>{proj.badgeLabel}</span>
+                    </span>
+                  ) : null}
 
                   {proj.secondaryRepoUrl && (
                     <a

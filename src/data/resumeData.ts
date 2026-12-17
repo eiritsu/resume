@@ -5,9 +5,10 @@ export interface OpenSourceProject {
   subtitle: string
   language: string
   updatedAt: string
-  repoUrl: string
+  repoUrl?: string
   secondaryRepoUrl?: string
   secondaryRepoLabel?: string
+  badgeLabel?: string
   stars?: number
   thesis: string
   architecturePoints: string[]
@@ -69,8 +70,8 @@ export const architecturalPillars = [
   {
     numeral: 'III',
     code: 'OPEN ECOSYSTEM',
-    title: 'Agent Harness 与插件微内核',
-    desc: '在 GitHub 持续维护 DeepSeek Harness 桌面端与 8 款插件包、自研 Pi-Harness 内核及 Karpathy LLM Wiki 会话知识插件，沉淀可复用的插件化工程范式。',
+    title: 'Computer-Use 与插件微内核',
+    desc: '独立打造跨平台语音与屏幕 Computer-Use Agent（MyDive），并在 GitHub 持续维护 DeepSeek Harness 8 款插件包、Pi-Harness 内核及 Karpathy LLM Wiki 会话知识插件。',
   },
   {
     numeral: 'IV',
@@ -82,8 +83,29 @@ export const architecturalPillars = [
 
 export const openSourceProjects: OpenSourceProject[] = [
   {
-    id: 'dsh-ecosystem',
+    id: 'mydive',
     index: 'OSS — 01',
+    name: 'MyDive',
+    subtitle: '跨平台语音与屏幕 Computer-Use Agent（参考 SkyDive 理念复刻 · macOS & Windows）',
+    language: 'Python / Electron',
+    updatedAt: '2026.12',
+    badgeLabel: 'MIT · Desktop + MCP + Protocol v1',
+    thesis:
+      '参考 ChatGPT SkyDive 理念从 0 构建的模型无关桌面级语音与视觉操控智能体。采用 Electron 35 悬浮交互端 + Python 3.12 本地 Brain & Desktop Bridge + JSON Schema WebSocket 协议，兼顾实时全双工操控、零模型成本本机快路径与严格安全护栏。',
+    architecturePoints: [
+      '双引擎实时与多模型路由：支持「主规划模型 + OpenAI Realtime / Gemini Live / Qwen」全双工并发协作与 MCP（Streamable HTTP + Bearer 鉴权）直接委托，内置 20+ 供应商及本地 Ollama / vLLM / LM Studio 适配器',
+      '本机快路径与跨端原生感知：遵循「控件树优先（macOS AX / Windows UIA，零模型开销）→ 本机 OCR（Apple Vision / WinRT）→ 视觉模型兜底」分级定位链路，支持确定性 local_plan 语法与断点终止',
+      '四模式与硬核安全护栏：提供 dry-run / guide（只读画布禁发键鼠）/ background / drive 四模式；内置不可逆操作分级门禁、隐私窗口像素遮罩（lit_outside）及双击 Esc 急停开关，并实现独立 CPython 3.12 跨端打包分发',
+    ],
+    deliverables: [
+      'macOS DMG + Windows x64 NSIS 免环境安装包',
+      '10 套单元测试回归（协议契约 / OCR / UIA / 实时桥接）',
+    ],
+    tags: ['Python 3.12', 'Electron 35', 'Computer-Use', 'Realtime API', 'MCP', 'Apple Vision / UIA'],
+  },
+  {
+    id: 'dsh-ecosystem',
+    index: 'OSS — 02',
     name: 'DeepSeek-Harness-plugins & Desktop',
     subtitle: 'Cordis 微内核插件生态与企业桌面客户端发行版',
     language: 'TypeScript',
@@ -106,7 +128,7 @@ export const openSourceProjects: OpenSourceProject[] = [
   },
   {
     id: 'pi-harness',
-    index: 'OSS — 02',
+    index: 'OSS — 03',
     name: 'Pi-Harness',
     subtitle: '自研分层式 AI 编码 Agent 宿主内核与桌面客户端',
     language: 'TypeScript',
@@ -127,7 +149,7 @@ export const openSourceProjects: OpenSourceProject[] = [
   },
   {
     id: 'hermes-wiki',
-    index: 'OSS — 03',
+    index: 'OSS — 04',
     name: 'hermes-wiki-plugin',
     subtitle: 'Karpathy LLM Wiki 范式 — 会话自动沉淀知识库插件',
     language: 'Python / JS',
@@ -149,7 +171,7 @@ export const openSourceProjects: OpenSourceProject[] = [
   },
   {
     id: 'browser-remote',
-    index: 'OSS — 04',
+    index: 'OSS — 05',
     name: 'browser-remote-control',
     subtitle: '面向 AI Agent 的真实浏览器远程控制扩展与桥接服务',
     language: 'JavaScript',
@@ -169,7 +191,7 @@ export const openSourceProjects: OpenSourceProject[] = [
   },
   {
     id: 'meeting-minutes',
-    index: 'OSS — 05',
+    index: 'OSS — 06',
     name: 'meeting-minutes-interview',
     subtitle: '音视频面试与会议结构化纪要全链路流水线',
     language: 'Python',
@@ -189,7 +211,7 @@ export const openSourceProjects: OpenSourceProject[] = [
   },
   {
     id: 'image-dev',
-    index: 'OSS — 06',
+    index: 'OSS — 07',
     name: 'image-dev',
     subtitle: 'Dify 第三方 OpenAI 兼容文生图 / 图生图插件',
     language: 'Python',
@@ -367,7 +389,7 @@ export const skillColumns = [
       'LangGraph 状态机编排 / BPMN（SpiffWorkflow）+ AI 双层架构',
       'DeepSeek Harness / Cordis 插件微内核 / Pi-Harness 内核设计',
       'MCP（OAuth 2.1 / Streamable HTTP）与非 root 只读容器沙箱',
-      '多 Agent 协作、RAG 与树形分层检索评测、规则自进化机制',
+      '多 Agent 协作、Computer-Use（AX / UIA / Apple Vision OCR）、规则自进化机制',
     ],
   },
   {
